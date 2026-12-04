@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* język: zapamiętany wybór, inaczej pierwszy język przeglądarki (polski -> PL, każdy inny -> EN). Przed malowaniem strony. */
+(function () {
+  var l = null;
+  try { l = localStorage.getItem("uv-lang"); } catch (e) {}
+  if (l !== "pl" && l !== "en") {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    l = /^pl\b/i.test(n) ? "pl" : "en";
+  }
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.lang = l;
+})();
+</script>
+<title>UNDERVOLT</title>
+<meta name="description" content="UNDERVOLT – kooperacyjna gra FPP o technikach zamkniętych w podziemiach zakładu energetycznego. Naprawiacie, ciągniecie kable i walczycie ze spadkami napięcia.">
+<meta name="theme-color" content="#36574a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UNDERVOLT">
+<meta property="og:description" content="Kierownik patrzy. Prąd jest opcjonalny. Kooperacyjna gra FPP dla 1–6 osób.">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/plex-serif-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tresc"><span lang="pl">Przejdź do treści</span><span lang="en">Skip to content</span></a>
+
+<header class="hero" id="gora">
+  <div class="hero-tlo" aria-hidden="true">
+    <img src="img/hero-1920.webp" srcset="img/hero-1280.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1920" height="1055" alt="" fetchpriority="high">
+  </div>
+
+  <nav class="pasek" aria-label="Język / Language">
+    <span class="pasek-znak">UNDERVOLT</span>
+    <div class="jezyk" role="group" aria-label="Język / Language">
+      <button type="button" data-ustaw-jezyk="pl" aria-pressed="false">PL</button>
+      <button type="button" data-ustaw-jezyk="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <div class="hero-uklad">
+    <div class="hero-lewa">
+      <h1 class="tablica">
+        <span class="tablica-wkret" aria-hidden="true"></span><span class="tablica-wkret" aria-hidden="true"></span>
+        <span class="tablica-wkret" aria-hidden="true"></span><span class="tablica-wkret" aria-hidden="true"></span>
+        <span class="tablica-napis">Undervolt</span>
+      </h1>
+      <p class="motto">
+        <span lang="pl">Kierownik patrzy. Prąd jest opcjonalny.</span>
+        <span lang="en">The manager is watching. Power is optional.</span>
+      </p>
+    </div>
+
+    <figure class="woltomierz" aria-labelledby="woltomierz-opis">
+      <svg viewBox="0 0 300 220" role="img" aria-hidden="true">
+        <defs>
+          <radialGradient id="tarcza" cx="50%" cy="72%" r="70%">
+            <stop offset="0" stop-color="#f4f4ee"/>
+            <stop offset="1" stop-color="#d9dbd2"/>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="288" height="208" rx="10" fill="#26302b"/>
+        <rect x="16" y="16" width="268" height="188" rx="4" fill="url(#tarcza)"/>
+        <g id="skala" transform="translate(150 140)"></g>
+        <text x="150" y="112" text-anchor="middle" class="w-jednostka">V</text>
+        <text x="150" y="176" text-anchor="middle" class="w-typ">~ 230 V ±10 %</text>
+        <g class="wskazowka-oś" transform="translate(150 140)">
+          <g class="wskazowka">
+            <path d="M -2.2 6 L -0.9 -112 L 0 -118 L 0.9 -112 L 2.2 6 Z" fill="#1c2124"/>
+          </g>
+          <circle r="8" fill="#1c2124"/><circle r="3" fill="#8c9295"/>
+        </g>
+      </svg>
+      <figcaption id="woltomierz-opis">
+        <span lang="pl">196 V na końcu czterdziestometrowego przedłużacza. Norma zaczyna się od&nbsp;207.</span>
+        <span lang="en">196 V at the far end of a forty-metre extension lead. The standard starts at&nbsp;207.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="lamperia-hero">
+    <div class="hero-dol">
+      <p class="lead">
+        <span lang="pl">Kooperacyjna gra FPP o technikach utrzymania ruchu, których nikt nie wypisał z&nbsp;listy obecności. Podziemia zakładu energetycznego, do sześciu osób, naprawy, kable, rozdzielnice i&nbsp;napięcie, które ciągle gdzieś ucieka.</span>
+        <span lang="en">A co-op first-person game about maintenance technicians nobody ever signed off the attendance list. The underground of a power plant, up to six players, repairs, cables, switchboards and a voltage that keeps leaking away somewhere.</span>
+      </p>
+      <div class="przyciski">
+        <a class="przycisk przycisk-glowny" href="#obchod"><span lang="pl">Zobacz zrzuty z gry</span><span lang="en">See the screenshots</span></a>
+        <a class="przycisk" href="#kontakt"><span lang="pl">Daj znać, że chcesz zagrać</span><span lang="en">Let us know you want to play</span></a>
+      </div>
+      <p class="stan"><span lang="pl">W produkcji. PC, Windows.</span><span lang="en">In development. PC, Windows.</span></p>
+    </div>
+  </div>
+</header>
+
+<main id="tresc">
+  <section class="zlecenie" aria-labelledby="zlecenie-tytul">
+    <div class="zlecenie-tekst">
+      <h2 id="zlecenie-tytul"><span lang="pl">Twoja zmiana się nie skończyła</span><span lang="en">Your shift never ended</span></h2>
+      <p>
+        <span lang="pl">Zakłady Energetyczne „Elektromet-Zachód” mają pod ziemią rozdzielnie, agregaty i&nbsp;kilometry korytarzy, które nigdy nie miały prawa się wyłączyć. Prąd ledwo dochodzi, lampy gasną, a&nbsp;kierownik przez radiowęzeł życzliwie przypomina o&nbsp;nadgodzinach.</span>
+        <span lang="en">The Elektromet-Zachód power works hide switchrooms, generators and miles of corridors underground that were never allowed to go dark. Power barely gets through, the lamps are failing, and the manager keeps kindly mentioning overtime over the PA.</span>
+      </p>
+      <p>
+        <span lang="pl">Nic nie podłącza się samo. Wybierasz port, prowadzisz przewód korytem, stawiasz szafę tam, gdzie spadek napięcia robi się za duży. Długi i&nbsp;za cienki kabel to w&nbsp;tej grze problem, nie dekoracja.</span>
+        <span lang="en">Nothing plugs itself in. You pick the port, run the cable along the tray and put a cabinet where the voltage drop gets too big. A long, thin cable is a problem in this game, not set dressing.</span>
+      </p>
+    </div>
+
+    <article class="druk" aria-label="Zlecenie robocze / Work order">
+      <header class="druk-naglowek">
+        <span class="druk-nazwa"><span lang="pl">Zlecenie robocze</span><span lang="en">Work order</span></span>
+        <span class="druk-nr">nr 1999/0312</span>
+      </header>
+      <dl class="druk-pola">
+        <div><dt><span lang="pl">Zlecający</span><span lang="en">Issued by</span></dt><dd><span lang="pl">Kierownik kompleksu</span><span lang="en">Complex manager</span></dd></div>
+        <div><dt><span lang="pl">Wykonawcy</span><span lang="en">Assigned to</span></dt><dd><span lang="pl">Ty i do pięciu osób z&nbsp;Twojej zmiany</span><span lang="en">You and up to five people from your shift</span></dd></div>
+        <div><dt><span lang="pl">Miejsce</span><span lang="en">Location</span></dt><dd><span lang="pl">Poziomy −1 do −4, reszta według uznania</span><span lang="en">Levels −1 to −4, the rest at your discretion</span></dd></div>
+      </dl>
+      <p class="druk-zakres"><span lang="pl">Zakres prac</span><span lang="en">Scope of work</span></p>
+      <ul class="druk-lista">
+        <li><span lang="pl">Usunąć usterki: przepalone żarówki, wybite bezpieczniki, martwe obwody.</span><span lang="en">Fix faults: blown bulbs, tripped breakers, dead circuits.</span></li>
+        <li><span lang="pl">Poprowadzić przewody korytami do właściwych portów. Ręcznie.</span><span lang="en">Run cables along the trays into the right ports. By hand.</span></li>
+        <li><span lang="pl">Przywieźć i&nbsp;zamontować szafy. Wózek, paleciak i&nbsp;winda towarowa na stanie.</span><span lang="en">Bring in and mount the cabinets. Hand truck, pallet jack and freight lift provided.</span></li>
+        <li><span lang="pl">Utrzymać napięcie w&nbsp;normie na końcu każdej trasy.</span><span lang="en">Keep the voltage within spec at the end of every run.</span></li>
+      </ul>
+      <p class="druk-uwagi"><span class="druk-etykieta"><span lang="pl">Uwagi:</span><span lang="en">Notes:</span></span> <span lang="pl">nadgodziny dobrowolne.</span><span lang="en">overtime is voluntary.</span></p>
+      <div class="pieczatka" aria-hidden="true"><span lang="pl">Pilne</span><span lang="en">Urgent</span></div>
+      <svg class="podpis" viewBox="0 0 160 50" aria-hidden="true"><path d="M4 38 C 18 8, 28 44, 40 24 S 58 6, 62 30 C 66 46, 80 14, 92 22 S 110 40, 122 18 C 128 8, 136 30, 156 20" fill="none" stroke="#24427a" stroke-width="2" stroke-linecap="round"/></svg>
+    </article>
+  </section>
+
+  <section class="obchod" id="obchod" aria-labelledby="obchod-tytul">
+    <div class="obchod-wstep">
+      <h2 id="obchod-tytul"><span lang="pl">Obchód</span><span lang="en">The rounds</span></h2>
+      <p><span lang="pl">Zrzuty z&nbsp;wersji roboczej. Kliknij, żeby powiększyć.</span><span lang="en">Screenshots from the work-in-progress build. Click to enlarge.</span></p>
+    </div>
+    <ul class="mozaika">
+      <li class="m-duzy"><button type="button" class="kadr" data-pelny="img/z-m3_agregatownia.webp"><img src="img/z-m3_agregatownia-800.webp" srcset="img/z-m3_agregatownia-800.webp 800w, img/z-m3_agregatownia.webp 1600w" sizes="(min-width: 900px) 66vw, 100vw" data-jezykowy width="1600" height="900" alt="Agregatownia na poziomie −3: dwa duże agregaty prądotwórcze po bokach, żółte pasy na posadzce." data-alt-en="Generator room on level −3: two large generator sets on either side, yellow lines on the floor." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−3</span> <span lang="pl">Agregatownia</span><span lang="en">Generator room</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-m5_sterownia.webp"><img src="img/z-m5_sterownia-800.webp" srcset="img/z-m5_sterownia-800.webp 800w, img/z-m5_sterownia.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Sterownia z rzędem pulpitów i monitorów, porzucone krzesła i plamy wody na posadzce." data-alt-en="A control room with a row of desks and monitors, abandoned chairs and water stains on the floor." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−5</span> <span lang="pl">Sterownia prób Z-5</span><span lang="en">Z-5 test control room</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-he_magazyn.webp"><img src="img/z-he_magazyn-800.webp" srcset="img/z-he_magazyn-800.webp 800w, img/z-he_magazyn.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Magazyn z pustymi regałami i żółtym wózkiem widłowym." data-alt-en="A storage room with empty racks and a yellow forklift." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−2</span> <span lang="pl">Magazyn</span><span lang="en">Storage</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-m5_lab_elektroniki.webp"><img src="img/z-m5_lab_elektroniki-800.webp" srcset="img/z-m5_lab_elektroniki-800.webp 800w, img/z-m5_lab_elektroniki.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Laboratorium z biurkami, szafami pomiarowymi i kablami zwisającymi z sufitu." data-alt-en="A lab with desks, measurement cabinets and cables hanging from the ceiling." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−5</span> <span lang="pl">Laboratorium elektroniki</span><span lang="en">Electronics lab</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-he_korytarz.webp"><img src="img/z-he_korytarz-800.webp" srcset="img/z-he_korytarz-800.webp 800w, img/z-he_korytarz.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Korytarz z zieloną lamperią i plakatami zakładowymi, na końcu brama hali." data-alt-en="A corridor with green wall paint and plant posters, the hall gate at the far end." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−2</span> <span lang="pl">Korytarz do hali</span><span lang="en">Corridor to the hall</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-m3_agregat_przenosny.webp"><img src="img/z-m3_agregat_przenosny-800.webp" srcset="img/z-m3_agregat_przenosny-800.webp 800w, img/z-m3_agregat_przenosny.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Mały agregat przenośny z dwoma gniazdami i czerwony kanister obok." data-alt-en="A small portable generator with two outlets and a red fuel can next to it." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−3</span> <span lang="pl">Agregat przenośny AP-2</span><span lang="en">Portable generator AP-2</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-m4_klatka.webp"><img src="img/z-m4_klatka-800.webp" srcset="img/z-m4_klatka-800.webp 800w, img/z-m4_klatka.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Długi ciemny korytarz poziomu −4 z kratami w posadzce i rzadkimi lampami." data-alt-en="A long dark corridor on level −4 with floor gratings and sparse lamps." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−4</span> <span lang="pl">Droga do klatki schodowej</span><span lang="en">Way to the stairwell</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-winda_w2.webp"><img src="img/z-winda_w2-800.webp" srcset="img/z-winda_w2-800.webp 800w, img/z-winda_w2.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Drzwi windy towarowej W-2 z napisami szablonem i żółtą strefą na posadzce." data-alt-en="The W-2 freight lift doors with stencilled markings and a yellow floor zone." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−2</span> <span lang="pl">Winda towarowa W-2</span><span lang="en">Freight lift W-2</span></p></li>
+      <li><button type="button" class="kadr" data-pelny="img/z-he_rozdzielnia.webp"><img src="img/z-he_rozdzielnia-800.webp" srcset="img/z-he_rozdzielnia-800.webp 800w, img/z-he_rozdzielnia.webp 1600w" sizes="(min-width: 900px) 33vw, 100vw" data-jezykowy width="1600" height="900" alt="Rozdzielnia: ogrodzone komory transformatorów i szafy z przewodami na posadzce." data-alt-en="Switchroom: fenced transformer bays and cabinets with cables on the floor." loading="lazy"></button>
+        <p class="podpis-zdjecia"><span class="poziom">−2</span> <span lang="pl">Rozdzielnia</span><span lang="en">Switchroom</span></p></li>
+    </ul>
+  </section>
+
+  <section class="radiowezel" aria-labelledby="radio-tytul">
+    <h2 id="radio-tytul"><span lang="pl">Komunikaty radiowęzła</span><span lang="en">From the PA system</span></h2>
+    <p class="radio-etykieta"><span lang="pl">Radiowęzeł · Kierownik kompleksu</span><span lang="en">PA system · Complex manager</span></p>
+    <div class="komunikaty">
+      <blockquote><p><span lang="pl">Witaj, niewol… Znaczy się, pracowniku od zadań specjalnych.</span><span lang="en">Welcome, slav… I mean, special-tasks employee.</span></p></blockquote>
+      <blockquote><p><span lang="pl">Nadgodziny są dobrowolne. Wyjścia na powierzchnię nie przewidziano.</span><span lang="en">Overtime is voluntary. No exit to the surface is planned.</span></p></blockquote>
+      <blockquote><p><span lang="pl">Dziękujemy. Jeszcze trochę.</span><span lang="en">Thank you. Just a little longer.</span></p></blockquote>
+    </div>
+  </section>
+
+  <section class="historia" aria-labelledby="historia-tytul">
+    <h2 id="historia-tytul"><span lang="pl">Z historii zakładu</span><span lang="en">From the plant's history</span></h2>
+    <p class="historia-wstep"><span lang="pl">Fragmenty wypisane z&nbsp;tablic, teczek i&nbsp;dziennika zmian. Część zaczerniono przed nami.</span><span lang="en">Fragments copied from plaques, files and the shift log. Some of it was blacked out before we got here.</span></p>
+    <ol class="os-czasu">
+      <li><span class="rok">1974</span><p><span lang="pl">Otwarcie. Tablica pamiątkowa: „Prąd dla Narodu. Bez przerw.”</span><span lang="en">Opening. The commemorative plaque reads: “Power for the Nation. No interruptions.”</span></p></li>
+      <li><span class="rok">1988</span><p><span lang="pl">Modernizacja. Nowe szafy, oszczędności na przekrojach kabli.</span><span lang="en">Modernisation. New cabinets, savings on cable cross-sections.</span></p></li>
+      <li><span class="rok">1993</span><p><span lang="pl">Prywatyzacja. Nowe hasło na korytarzach: „Bezpieczeństwo to koszt, nie wartość”.</span><span lang="en">Privatisation. A new slogan in the corridors: “Safety is a cost, not a value”.</span></p></li>
+      <li><span class="rok">1999</span><p><span lang="pl">Lista obecności nocnej zmiany urywa się o&nbsp;3:12. Przyczyna: <span class="zaczernione" role="img" aria-label="zaczernione">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.</span><span lang="en">The night shift attendance list ends at 3:12. Cause: <span class="zaczernione" role="img" aria-label="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.</span></p></li>
+      <li><span class="rok">2003</span><p><span lang="pl">Poziom −4 <span class="zaczernione" role="img" aria-label="zaczernione">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> administracyjnie. Na drzwiach naklejka: „Nie dotyczy”.</span><span lang="en">Level −4 <span class="zaczernione" role="img" aria-label="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> administratively. A sticker on the door: “Not applicable”.</span></p></li>
+      <li><span class="rok"><span lang="pl">Dziś</span><span lang="en">Today</span></span><p><span lang="pl">System nadal widzi was jako jedyny aktywny personel.</span><span lang="en">The system still lists you as the only active staff.</span></p></li>
+    </ol>
+  </section>
+
+  <section class="dane" id="kontakt" aria-labelledby="dane-tytul">
+    <div class="tabliczka">
+      <h2 id="dane-tytul" class="tabliczka-tytul"><span lang="pl">Tabliczka znamionowa</span><span lang="en">Rating plate</span></h2>
+      <dl>
+        <div><dt><span lang="pl">Typ</span><span lang="en">Type</span></dt><dd>UNDERVOLT</dd></div>
+        <div><dt><span lang="pl">Rodzaj</span><span lang="en">Genre</span></dt><dd><span lang="pl">kooperacyjna gra FPP, pół-sandbox</span><span lang="en">co-op first-person, semi-sandbox</span></dd></div>
+        <div><dt><span lang="pl">Obsada</span><span lang="en">Crew</span></dt><dd><span lang="pl">1–6 osób</span><span lang="en">1–6 players</span></dd></div>
+        <div><dt><span lang="pl">Serwer</span><span lang="en">Server</span></dt><dd><span lang="pl">u gracza albo dedykowany (Windows, Linux)</span><span lang="en">player-hosted or dedicated (Windows, Linux)</span></dd></div>
+        <div><dt><span lang="pl">Języki</span><span lang="en">Languages</span></dt><dd><span lang="pl">polski, angielski</span><span lang="en">Polish, English</span></dd></div>
+        <div><dt><span lang="pl">Platforma</span><span lang="en">Platform</span></dt><dd>PC, Windows</dd></div>
+        <div><dt><span lang="pl">Stan</span><span lang="en">Status</span></dt><dd><span lang="pl">w budowie, bez daty premiery</span><span lang="en">in development, no release date yet</span></dd></div>
+      </dl>
+    </div>
+    <div class="kontakt">
+      <h2><span lang="pl">Chcesz wejść na zmianę?</span><span lang="en">Want to clock in?</span></h2>
+      <p><span lang="pl">Napisz, jeśli chcesz dostać wiadomość o&nbsp;testach albo premierze. Jedna wiadomość, bez spamu.</span><span lang="en">Write to us if you want to hear about playtests or the release. One message, no spam.</span></p>
+      <a class="przycisk przycisk-glowny" href="mailto:kontakt@twojadomena.pl?subject=UNDERVOLT">kontakt@twojadomena.pl</a>
+    </div>
+  </section>
+</main>
+
+<footer class="stopka">
+  <p><span lang="pl">© 2026 UNDERVOLT. Wszystkie zrzuty pochodzą z&nbsp;wersji roboczej gry.</span><span lang="en">© 2026 UNDERVOLT. All screenshots come from a work-in-progress build.</span></p>
+  <a href="#gora"><span lang="pl">Na górę</span><span lang="en">Back to top</span></a>
+</footer>
+
+<dialog class="podglad" aria-label="Podgląd zrzutu / Screenshot viewer">
+  <img alt="">
+  <div class="podglad-sterowanie">
+    <button type="button" data-krok="-1"><span lang="pl">Poprzedni</span><span lang="en">Previous</span></button>
+    <button type="button" data-zamknij><span lang="pl">Zamknij</span><span lang="en">Close</span></button>
+    <button type="button" data-krok="1"><span lang="pl">Następny</span><span lang="en">Next</span></button>
+  </div>
+</dialog>
+
+<script src="main.js" defer></script>
+</body>
+</html>

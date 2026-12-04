@@ -1,0 +1,341 @@
+/* UNDERVOLT – strona gry. "Nocna zmiana": beton po godzinach, lamperia z korytarzy, sodowe światło awaryjne,
+   emaliowana tablica jako jedyny głośny element. Zdjęcia z gry niosą klimat, reszta jest cicha. */
+@font-face { font-family: "Big Shoulders"; src: url("fonts/big-shoulders-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Plex Serif"; src: url("fonts/plex-serif-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Serif"; src: url("fonts/plex-serif-400i.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Plex Serif"; src: url("fonts/plex-serif-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+:root {
+  --noc: #161a18;          /* beton po zgaszeniu świateł */
+  --beton: #1f2421;
+  --lamperia: #2f4d40;
+  --lamperia-ciemna: #1d3129;
+  --sod: #f0a540;          /* sodówka / lampka awaryjna */
+  --sod-ciemny: #a8701f;
+  --emalia: #1f3d73;
+  --papier: #ebe5d4;
+  --tekst: #e6e2d6;
+  --tekst-2: #a9ada3;
+  --czerwien: #c33b23;
+  --aluminium: #b7bdbc;
+  --display: "Big Shoulders", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --szeryf: "Plex Serif", Georgia, "Times New Roman", serif;
+  --miara: 64ch;
+  --brzeg: clamp(1.2rem, 4vw, 3.5rem);
+}
+
+/* jezyk: tresc w obu wersjach, widoczna ta z <html data-lang> */
+html[data-lang="pl"] [lang="en"], html[data-lang="en"] [lang="pl"] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--noc); }
+body {
+  margin: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .8 0 0 0 0 .75 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--noc);
+  color: var(--tekst);
+  font-family: var(--szeryf);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-feature-settings: "kern", "onum";
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sod); outline-offset: 3px; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: .95; letter-spacing: .01em; margin: 0; }
+h2 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
+p { margin: 0 0 1em; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--sod); color: var(--noc); padding: .6rem 1rem; z-index: 10; }
+.skip:focus { top: 1rem; }
+
+/* ---------------------------------------------------------------- hero: zrzut z gry, ktory "zapala sie" jak swietlowki */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-tlo { position: absolute; inset: 0; z-index: -1; background: #0b0d0c; }
+.hero-tlo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%;
+  filter: brightness(.82) saturate(.9);
+  animation: zaplon-tla 2.4s steps(1, end) .15s both;
+}
+/* cien od dolu i z lewej, zeby tablica i tekst nie walczyly ze zdjeciem */
+.hero-tlo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 12, 11, .55) 0%, rgba(10, 12, 11, 0) 22%, rgba(10, 12, 11, 0) 45%, rgba(14, 17, 15, .92) 100%),
+    linear-gradient(90deg, rgba(10, 12, 11, .7) 0%, rgba(10, 12, 11, .15) 55%, rgba(10, 12, 11, 0) 100%);
+}
+@keyframes zaplon-tla {
+  0% { filter: brightness(.06) saturate(.4); }
+  10% { filter: brightness(.55) saturate(.8); }
+  14% { filter: brightness(.08) saturate(.4); }
+  32% { filter: brightness(.1) saturate(.4); }
+  36% { filter: brightness(.6) saturate(.85); }
+  40% { filter: brightness(.18) saturate(.5); }
+  58% { filter: brightness(.82) saturate(.9); }
+  61% { filter: brightness(.4) saturate(.7); }
+  65%, 100% { filter: brightness(.82) saturate(.9); }
+}
+
+.pasek {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem var(--brzeg) 0;
+}
+.pasek-znak { font-family: var(--display); font-size: 1.25rem; letter-spacing: .16em; color: var(--tekst); opacity: .85; }
+.jezyk { display: flex; border: 2px solid rgba(230, 226, 214, .7); border-radius: 4px; overflow: hidden; }
+.jezyk button {
+  font: 700 .95rem/1 var(--display); letter-spacing: .08em;
+  padding: .45rem .75rem; border: 0; background: transparent; color: var(--tekst); cursor: pointer;
+}
+.jezyk button[aria-pressed="true"] { background: var(--tekst); color: var(--noc); }
+
+.hero-uklad {
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end; gap: clamp(1.5rem, 5vw, 5rem);
+  padding: clamp(3rem, 10vh, 7rem) var(--brzeg) clamp(2rem, 5vh, 3.4rem);
+  max-width: 1320px; width: 100%; margin: 0 auto;
+}
+
+/* emaliowana tablica: jedyny glosny element strony */
+.tablica {
+  position: relative; display: inline-block;
+  background: linear-gradient(180deg, #27498a 0%, var(--emalia) 55%, #17305c 100%);
+  color: #eef1ea;
+  padding: .32em .55em .22em;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 7px var(--emalia), inset 0 0 0 11px #eef1ea, 0 24px 40px -18px rgba(0, 0, 0, .8), 0 2px 0 #0e1f3d;
+  font-size: clamp(3.4rem, 8vw, 8.6rem);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.tablica-napis { position: relative; display: block; padding: .08em .12em 0; }
+.tablica-wkret {
+  position: absolute; width: .085em; height: .085em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e3e6e3, #8b9194 70%);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+}
+.tablica-wkret::after { content: ""; position: absolute; left: 15%; right: 15%; top: 45%; height: 10%; background: #6c7275; transform: rotate(35deg); }
+.tablica-wkret:nth-child(1) { left: .14em; top: .14em; }
+.tablica-wkret:nth-child(2) { right: .14em; top: .14em; }
+.tablica-wkret:nth-child(3) { left: .14em; bottom: .14em; }
+.tablica-wkret:nth-child(4) { right: .14em; bottom: .14em; }
+.motto {
+  margin: 1.3rem 0 0; max-width: 24ch;
+  font-style: italic; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1.22;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
+}
+
+/* woltomierz tablicowy w ciemnej obudowie */
+.woltomierz { margin: 0; justify-self: end; width: 300px; max-width: 100%; }
+.woltomierz svg { width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .6)); }
+.woltomierz figcaption { font-size: .92rem; line-height: 1.45; margin-top: .9rem; max-width: 32ch; color: var(--tekst-2); text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.w-jednostka { font: 700 30px var(--display); fill: #1c2124; }
+.w-typ { font: 400 11px var(--szeryf); fill: #4a5250; }
+#skala text { font: 700 13px var(--display); fill: #1c2124; }
+.wskazowka { transform: rotate(-120deg); animation: spadek 3.2s cubic-bezier(.3, .7, .3, 1) 1.7s forwards; transform-origin: 0 0; }
+@keyframes spadek {
+  0% { transform: rotate(-120deg); }
+  38% { transform: rotate(66deg); }
+  46% { transform: rotate(61deg); }
+  100% { transform: rotate(36.8deg); }
+}
+
+/* pas lamperii pod zdjeciem: opis gry i przyciski */
+.lamperia-hero {
+  position: relative; z-index: 1;
+  background: var(--lamperia); color: #e7ece6;
+  border-top: 6px solid var(--lamperia-ciemna);
+  box-shadow: inset 0 8px 0 -2px rgba(255, 255, 255, .06);
+}
+.hero-dol {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 3rem; align-items: center;
+  padding: 2.1rem var(--brzeg) 2.3rem;
+}
+.lead { max-width: var(--miara); margin: 0; font-size: 1.12rem; }
+.przyciski { display: flex; flex-wrap: wrap; gap: .8rem; }
+.stan { grid-column: 1 / -1; margin: 0; font-size: .9rem; opacity: .75; }
+
+.przycisk {
+  display: inline-block; text-decoration: none;
+  font: 700 1.25rem/1 var(--display); letter-spacing: .03em;
+  padding: .85rem 1.3rem .75rem;
+  border: 2px solid currentColor; border-radius: 4px;
+  color: inherit; background: transparent;
+  transition: background-color .15s, color .15s, transform .1s;
+}
+.przycisk:hover { background: rgba(255, 255, 255, .08); }
+.przycisk:active { transform: translateY(1px); }
+.przycisk-glowny { background: var(--sod); border-color: var(--sod); color: #161a18; box-shadow: 0 3px 0 var(--sod-ciemny); }
+.przycisk-glowny:hover { background: #f6b65e; }
+
+/* ---------------------------------------------------------------- zlecenie robocze (papier na betonie) */
+.zlecenie {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start;
+  padding: clamp(4.5rem, 10vw, 8.5rem) var(--brzeg);
+}
+.zlecenie-tekst h2 { margin-bottom: 1.6rem; max-width: 13ch; }
+.zlecenie-tekst p { max-width: 56ch; color: #d6d3c8; }
+
+.druk {
+  position: relative;
+  background: var(--papier);
+  color: #262c2e;
+  padding: 1.8rem 1.8rem 2.4rem;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .2);
+  transform: rotate(-.8deg);
+  font-size: .98rem;
+}
+.druk::before { content: ""; position: absolute; left: 50%; top: -14px; width: 70px; height: 26px; transform: translateX(-50%) rotate(2deg); background: rgba(214, 206, 166, .78); }
+.druk-naglowek { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #262c2e; padding-bottom: .5rem; margin-bottom: 1rem; }
+.druk-nazwa { font: 700 1.9rem/1 var(--display); letter-spacing: .02em; }
+.druk-nr { font-size: .9rem; font-feature-settings: "lnum", "tnum"; }
+.druk-pola { margin: 0 0 1.2rem; }
+.druk-pola div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; border-bottom: 1px solid #b9b5a6; padding: .45rem 0; }
+.druk-pola dt { font-size: .85rem; color: #5a6260; padding-top: .1rem; }
+.druk-pola dd { margin: 0; }
+.druk-zakres { font: 700 1.25rem/1 var(--display); margin: 0 0 .5rem; }
+.druk-lista { list-style: none; margin: 0 0 1rem; padding: 0; }
+.druk-lista li { position: relative; padding: .4rem 0 .4rem 2.2rem; border-bottom: 1px dotted #a9a596; }
+.druk-lista li::before { content: ""; position: absolute; left: 0; top: .6rem; width: 1.05rem; height: 1.05rem; border: 1.5px solid #262c2e; }
+.druk-lista li::after {
+  content: ""; position: absolute; left: .12rem; top: .22rem; width: 1.2rem; height: 1.2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13 C 6 15, 8 18, 9 21 C 12 13, 16 7, 22 3' fill='none' stroke='%2324427a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.druk-uwagi { margin: 0; }
+.druk-etykieta { color: #5a6260; font-size: .85rem; }
+.pieczatka {
+  position: absolute; right: 1.4rem; bottom: 2.4rem;
+  font: 700 1.7rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--czerwien); border: 3px solid var(--czerwien); border-radius: 6px;
+  padding: .35rem .7rem .25rem; transform: rotate(-11deg); opacity: .8;
+  mix-blend-mode: multiply;
+}
+.podpis { position: absolute; left: 1.6rem; bottom: .4rem; width: 130px; opacity: .85; }
+
+/* ---------------------------------------------------------------- obchod (galeria) */
+.obchod { background: #0f1211; padding: clamp(4.5rem, 9vw, 7.5rem) var(--brzeg); border-top: 1px solid #242a27; border-bottom: 1px solid #242a27; }
+.obchod-wstep { max-width: 1320px; margin: 0 auto 2.4rem; display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
+.obchod-wstep p { margin: 0; color: var(--tekst-2); }
+.mozaika {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 1320px;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.2rem 1rem;
+}
+.mozaika li { margin: 0; grid-column: span 4; }
+.mozaika .m-duzy { grid-column: span 8; grid-row: span 2; display: flex; flex-direction: column; }
+.mozaika .m-duzy .kadr { flex: 1; }
+.mozaika .m-duzy .kadr img { height: 100%; aspect-ratio: auto; }
+.kadr { display: block; width: 100%; padding: 0; border: 0; background: #070908; cursor: zoom-in; position: relative; overflow: hidden; border-radius: 2px; }
+.kadr img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: filter .25s, transform .4s; filter: brightness(.88) saturate(.9); }
+.kadr:hover img, .kadr:focus-visible img { filter: brightness(1) saturate(1); transform: scale(1.015); }
+.podpis-zdjecia { margin: .55rem 0 0; font-size: .95rem; color: #cfccc1; display: flex; gap: .6rem; align-items: baseline; }
+.poziom {
+  flex: none; font: 700 1rem/1 var(--display); letter-spacing: .04em; font-feature-settings: "lnum";
+  color: var(--sod); border: 1.5px solid rgba(240, 165, 64, .6); border-radius: 3px; padding: .2rem .35rem .12rem;
+}
+
+.podglad { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1600px); width: 100%; color: var(--tekst); }
+.podglad::backdrop { background: rgba(8, 10, 9, .94); }
+.podglad img { width: 100%; height: auto; max-height: 84vh; object-fit: contain; }
+.podglad-sterowanie { display: flex; justify-content: center; gap: .8rem; margin-top: .8rem; }
+.podglad-sterowanie button { font: 700 1.1rem/1 var(--display); letter-spacing: .04em; padding: .7rem 1.1rem .6rem; background: transparent; color: var(--tekst); border: 2px solid var(--tekst); border-radius: 4px; cursor: pointer; }
+.podglad-sterowanie button:hover { background: rgba(255, 255, 255, .08); }
+
+/* ---------------------------------------------------------------- radiowezel: jak napisy radiowezla w grze */
+.radiowezel {
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--brzeg);
+}
+.radiowezel h2 { margin-bottom: 2rem; }
+.radio-etykieta {
+  font: 700 .95rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--sod); margin: 0 0 .9rem; max-width: 46rem;
+}
+.komunikaty {
+  display: grid; max-width: 46rem;
+  background: rgba(12, 14, 13, .82); border: 1px solid #3a413d; border-radius: 4px;
+  box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .9);
+  padding: .7rem 1.5rem .9rem;
+}
+.komunikaty blockquote { margin: 0; padding: .65rem 0; border-top: 1px solid #2c322f; }
+.komunikaty blockquote:first-child { border-top: 0; }
+.komunikaty p { margin: 0; font-size: clamp(1.2rem, 2.1vw, 1.55rem); line-height: 1.35; max-width: 42ch; }
+
+/* ---------------------------------------------------------------- historia: dziennik zmian */
+.historia { background: var(--beton); padding: clamp(4.5rem, 9vw, 7.5rem) var(--brzeg); border-top: 6px solid var(--lamperia-ciemna); }
+.historia > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+.historia h2 { margin-bottom: 1rem; }
+.historia-wstep { margin-bottom: 2.4rem; color: var(--tekst-2); }
+.os-czasu { list-style: none; padding: 0; border-left: 2px solid #4b544f; }
+.os-czasu li { display: grid; grid-template-columns: 7rem 1fr; gap: 1.4rem; padding: .95rem 0 .95rem 1.4rem; position: relative; }
+.os-czasu li::before { content: ""; position: absolute; left: -7px; top: 1.5rem; width: 12px; height: 12px; background: var(--beton); border: 2px solid #8a938d; border-radius: 50%; }
+.os-czasu li:last-child::before { background: var(--sod); border-color: var(--sod); box-shadow: 0 0 12px rgba(240, 165, 64, .7); }
+.rok { font: 700 1.9rem/1.1 var(--display); font-feature-settings: "lnum"; color: var(--papier); }
+.os-czasu p { margin: 0; max-width: 60ch; padding-top: .25rem; color: #d6d3c8; }
+.zaczernione { display: inline-block; background: #050605; color: transparent; padding: 0 .2em; line-height: 1.05; vertical-align: -0.1em; user-select: none; }
+
+/* ---------------------------------------------------------------- tabliczka znamionowa + kontakt */
+.dane {
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 7.5rem) var(--brzeg);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center;
+}
+.tabliczka {
+  background: linear-gradient(160deg, #cfd4d3 0%, var(--aluminium) 45%, #9fa5a4 100%);
+  color: #262b2c; border-radius: 10px; padding: 1.6rem 1.8rem 1.4rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 2px #8e9493, 0 26px 40px -24px rgba(0, 0, 0, .9);
+}
+.tabliczka-tytul { font-size: 1.6rem; margin-bottom: 1rem; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.tabliczka dl { margin: 0; }
+.tabliczka dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .4rem 0; border-top: 1px solid rgba(60, 66, 66, .35); }
+.tabliczka dt { font: 700 1.05rem/1.4 var(--display); letter-spacing: .03em; }
+.tabliczka dd { margin: 0; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+.kontakt h2 { margin-bottom: 1.2rem; }
+.kontakt p { max-width: 44ch; color: #d6d3c8; }
+.kontakt .przycisk { margin-top: .5rem; overflow-wrap: anywhere; }
+
+.stopka {
+  background: var(--lamperia); color: #dfe6e1; border-top: 6px solid var(--lamperia-ciemna);
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 1.6rem var(--brzeg); font-size: .92rem;
+}
+.stopka p { margin: 0; }
+
+/* ---------------------------------------------------------------- mniejsze ekrany */
+@media (max-width: 900px) {
+  .hero-uklad { grid-template-columns: 1fr; align-items: start; }
+  .woltomierz { justify-self: start; width: min(100%, 280px); }
+  .hero-dol { grid-template-columns: 1fr; }
+  .zlecenie, .dane { grid-template-columns: 1fr; }
+  .mozaika { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mozaika li { grid-column: auto; }
+  .mozaika .m-duzy { grid-column: span 2; grid-row: auto; display: block; }
+  .mozaika .m-duzy .kadr img { height: auto; aspect-ratio: 16 / 9; }
+  .druk { transform: none; }
+}
+@media (max-width: 560px) {
+  .woltomierz { width: 220px; }
+  .mozaika { grid-template-columns: 1fr; }
+  .mozaika .m-duzy { grid-column: auto; }
+  .os-czasu li { grid-template-columns: 1fr; gap: .2rem; }
+  .druk-pola div { grid-template-columns: 1fr; gap: .1rem; }
+  .pieczatka { position: static; display: inline-block; margin-top: 1rem; }
+  .tabliczka dl div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-tlo img { animation: none; }
+  .wskazowka { animation: none; transform: rotate(36.8deg); }
+  .przycisk, .kadr img { transition: none; }
+}
