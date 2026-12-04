@@ -129,8 +129,14 @@ p { margin: 0 0 1em; }
 .tablica-wkret:nth-child(2) { right: .14em; top: .14em; }
 .tablica-wkret:nth-child(3) { left: .14em; bottom: .14em; }
 .tablica-wkret:nth-child(4) { right: .14em; bottom: .14em; }
+.gatunek {
+  margin: 1.1rem 0 0; max-width: 36ch;
+  font-family: var(--display); font-weight: 700; font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  letter-spacing: .03em; line-height: 1.2; color: var(--sod);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .75);
+}
 .motto {
-  margin: 1.3rem 0 0; max-width: 24ch;
+  margin: .9rem 0 0; max-width: 24ch;
   font-style: italic; font-size: clamp(1.45rem, 2.7vw, 2.2rem); line-height: 1.22;
   text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
 }
@@ -339,3 +345,14 @@ p { margin: 0 0 1em; }
   .wskazowka { animation: none; transform: rotate(36.8deg); }
   .przycisk, .kadr img { transition: none; }
 }
+
+/* radiowęzeł: kiedy pada kwestia */
+.radio-wstep { max-width: 46rem; margin: 0 0 1.2rem; color: var(--tekst-2); }
+.komunikaty .kiedy { font: 700 1rem/1.2 var(--display); letter-spacing: .06em; color: var(--sod); margin: 0 0 .3rem; }
+/* co jest w grze: etykieta + opis, bez osi czasu (to nie jest sekwencja) */
+.cechy { list-style: none; padding: 0; margin: 0; }
+.cechy li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.4rem; padding: 1.1rem 0; border-top: 1px solid #3f4743; }
+.cechy li:first-child { border-top: 0; }
+.cecha { font: 700 1.6rem/1.1 var(--display); color: var(--papier); }
+.cechy p { margin: 0; max-width: 60ch; padding-top: .2rem; color: #d6d3c8; }
+@media (max-width: 700px) { .cechy li { grid-template-columns: 1fr; gap: .3rem; } }

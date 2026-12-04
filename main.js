@@ -4,6 +4,7 @@
   var root = document.documentElement;
 
   /* ---------------------------------------------------------------- język */
+  var TYTUL = { pl: "UNDERVOLT – kooperacyjna gra FPP na PC", en: "UNDERVOLT – a co-op first-person game for PC" };
   var OPIS = {
     pl: "UNDERVOLT – kooperacyjna gra FPP o technikach zamkniętych w podziemiach zakładu energetycznego. Naprawiacie, ciągniecie kable i walczycie ze spadkami napięcia.",
     en: "UNDERVOLT – a co-op first-person game about technicians stuck in the underground of a power plant. Repair, run cables and fight voltage drops."
@@ -39,6 +40,7 @@
     });
     var m = document.querySelector('meta[name="description"]');
     if (m) m.setAttribute("content", OPIS[l]);
+    document.title = TYTUL[l];
     if (zapisz) { try { localStorage.setItem("uv-lang", l); } catch (e) {} }
   }
   document.querySelectorAll("[data-ustaw-jezyk]").forEach(function (b) {
